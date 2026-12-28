@@ -1,0 +1,4 @@
+Skills
+JavaScript, HTML, CSS
+Projects
+Built a responsive shopping website

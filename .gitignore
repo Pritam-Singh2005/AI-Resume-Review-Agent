@@ -1,0 +1,11 @@
+.env
+__pycache__/
+.venv/
+.pytest_cache/
+INTERVIEW_GUIDE.md
+data/resumes/
+**/errors.csv
+resume.pdf
+resume.docx
+data/resumes/
+.streamlit/secrets.toml

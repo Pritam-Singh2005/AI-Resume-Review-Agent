@@ -1,0 +1,4 @@
+Skills
+Python, scikit-learn, SQL
+Projects
+Built a model to predict house prices
