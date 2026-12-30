@@ -23,11 +23,15 @@ class ResumeTools:
         self.sections = split_sections(resume)
         self.report = None
         self.rejections = 0
+        self.already_read = set()
         self.keyword_result = {"present": [], "missing": []}
 
     def read_section(self, name: str):
         if name not in self.sections:
             return {"error": f"No section '{name}'", "available": list(self.sections)}
+        if name in self.already_read:
+            return {"note": "You already read this section. Call submit_report now."}
+        self.already_read.add(name)
         return {"text": self.sections[name][:2000]}
 
     def check_basics(self):
@@ -76,12 +80,13 @@ class ResumeTools:
                 bad.append("Added a skill that is not in the resume; remove it")
             else:
                 good.append(item)
-        # After two tries, drop bad rewrites instead of looping. They are never shown.
-        if self.rejections < 2:
+        # After one retry, drop bad rewrites instead of looping. They are never shown.
+        if self.rejections < 1:
             problems += bad
         if problems:
             self.rejections += 1
-            return {"accepted": False, "problems": problems}
+            return {"accepted": False, "problems": problems,
+                    "next_step": "Do not read sections again. Fix these and call submit_report."}
         self.report = {
             "summary": summary,
             "scores": scores,

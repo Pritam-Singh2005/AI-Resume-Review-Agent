@@ -50,13 +50,19 @@ def test_wrapped_pdf_line_is_accepted():
     assert ResumeTools(resume).submit_report(**dict(GOOD, rewrites=rewrite))["accepted"]
 
 
-def test_bad_rewrites_are_dropped_after_two_rejections():
+def test_bad_rewrites_are_dropped_after_one_rejection():
     tools = ResumeTools(RESUME)
     bad = dict(GOOD, rewrites=[{"before": "made up", "after": "x"}])
-    results = [tools.submit_report(**bad)["accepted"] for _ in range(3)]
-    assert results == [False, False, True] and tools.report["rewrites"] == []
+    results = [tools.submit_report(**bad)["accepted"] for _ in range(2)]
+    assert results == [False, True] and tools.report["rewrites"] == []
 
 
 def test_invented_skill_is_rejected():
     bad = dict(GOOD, rewrites=[{"before": "Responsible for fixing bugs", "after": "Fixed bugs using Docker"}])
     assert ResumeTools(RESUME).submit_report(**bad)["accepted"] is False
+
+
+def test_section_is_not_sent_twice():
+    tools = ResumeTools(RESUME)
+    assert "text" in tools.read_section("skills")
+    assert "note" in tools.read_section("skills")
